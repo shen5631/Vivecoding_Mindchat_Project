@@ -26,6 +26,7 @@ export const Route = createFileRoute("/")({
         content: "사람과의 대화가 부담스러운 순간, 마인챗과 익명으로 편하게 이야기해요.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

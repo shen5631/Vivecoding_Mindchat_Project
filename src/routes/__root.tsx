@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -35,7 +36,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -55,7 +56,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           <button
             onClick={() => {
               router.invalidate();
-              reset();
+              reset?.();
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
@@ -90,8 +91,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Mind_Chat · 마인챗과 편하게 시작하는 대화" },
       { property: "og:description", content: "대인기피증과 심리적 부담으로 상담이 망설여지는 분들을 위한 익명 AI 대화. 필요한 순간, 근처 전문 상담사와 자연스럽게 연결됩니다." },
       { name: "twitter:description", content: "대인기피증과 심리적 부담으로 상담이 망설여지는 분들을 위한 익명 AI 대화. 필요한 순간, 근처 전문 상담사와 자연스럽게 연결됩니다." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5229ea29-3a52-4c1c-938b-007d190df408/id-preview-078fa67c--c5bf597a-fa90-4567-b9a9-ab9d537968de.lovable.app-1784102843157.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5229ea29-3a52-4c1c-938b-007d190df408/id-preview-078fa67c--c5bf597a-fa90-4567-b9a9-ab9d537968de.lovable.app-1784102843157.png" },
     ],
     links: [
       {
